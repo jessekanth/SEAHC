@@ -822,7 +822,7 @@ function route(){const k=location.hash.slice(1);tab=TABS[k]&&(adminMode||USER_TA
 addEventListener('hashchange',route);
 
 /* ---------- Google Sheets backend (via Apps Script web app) ---------- */
-const API_URL="https://script.google.com/macros/s/AKfycbxAIVTkfRrBfInc4FrufN4i7Oc33EylXoT1vAmfJWtLI8YwlyfQ2DZjDGuCz6gdVgdh/exec"; // ends with /exec
+const API_URL="https://script.google.com/macros/s/AKfycbxzsskvJbnLGbUN8MgYdBXFSrh4xOwF25wP9I-14bkiGME_SG-TyjnRnVYtjZRCBC8PwA/exec"; // ends with /exec
 function makeDb(){
  let docs={},last='',pending=0;const subs=[];
  const fire=s=>{s.cb({docs:Object.entries(docs).filter(([p])=>p.startsWith(s.col+'/')&&p.split('/').length===2).map(([p,d])=>({id:p.split('/')[1],data:()=>d}))})};
