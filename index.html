@@ -1,3 +1,7 @@
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,8 +9,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Holy Convocation Planner</title>
 <style>
-:root{--bg:#f6f2ea;--card:#fffdf8;--ink:#1c2a2c;--mut:#6a7377;--line:#e6dfd0;--acc:#1f5f63;--acc2:#e1eeec;--gold:#c28a2c;--ok:#2e7d4f;--warn:#b7791f;--bad:#b4443c;--blue:#2b6cb0;--sh:0 1px 2px rgba(40,30,10,.05),0 8px 24px -12px rgba(40,30,10,.18);--serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
-@media(prefers-color-scheme:dark){:root{--bg:#121617;--card:#1b2123;--ink:#ebe8e0;--mut:#9aa3a7;--line:#2c3437;--acc:#7fc0bd;--acc2:#1f3132;--gold:#e0b25a;--ok:#6cc08b;--warn:#e0b04f;--bad:#e27b72;--blue:#7fb0e8;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.7)}}
+:root{--fs-xs:12px;--tap:44px;--radius:16px;--gold-ink:#855a0f;--on-banner:#f7f1e3;--gold-on-banner:#e7c87f;--banner:radial-gradient(120% 140% at 85% -10%,#2f7a7c 0%,#1a4a4e 45%,#12312f 100%);--bg:#f6f2ea;--card:#fffdf8;--ink:#1c2a2c;--mut:#5a6468;--line:#e6dfd0;--acc:#1f5f63;--acc2:#e1eeec;--gold:#c28a2c;--ok:#2e7d4f;--warn:#b7791f;--bad:#b4443c;--blue:#2b6cb0;--sh:0 1px 2px rgba(40,30,10,.05),0 8px 24px -12px rgba(40,30,10,.18);--serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
+@media(prefers-color-scheme:dark){:root{--bg:#121617;--card:#1b2123;--ink:#ebe8e0;--mut:#9aa3a7;--gold-ink:#e0b25a;--line:#2c3437;--acc:#7fc0bd;--acc2:#1f3132;--gold:#e0b25a;--ok:#6cc08b;--warn:#e0b04f;--bad:#e27b72;--blue:#7fb0e8;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.7)}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;cursor:pointer}
@@ -15,7 +19,7 @@ button{font:inherit;cursor:pointer}
 .brand{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .brand svg{width:24px;height:24px;color:var(--gold)}
 #ttl{font:600 17px var(--serif);margin:0}#sub{display:none}
-.live{margin-left:auto;font-size:11px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.live{margin-left:auto;font-size:var(--fs-xs);color:var(--mut);display:flex;align-items:center;gap:6px}
 .live i{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
 nav{display:flex;gap:2px;overflow-x:auto;position:relative;scrollbar-width:none}
 nav a{padding:9px 14px;text-decoration:none;color:var(--mut);white-space:nowrap;font-weight:500;transition:color .2s}
@@ -31,7 +35,7 @@ ar(--line);border-radius:14px;padding:14px;box-shadow:var(--sh);transition:trans
 .tile:hover{transform:translateY(-2px)}
 .tile b{display:block;white-space:nowrap;font:600 24px/1.1 var(--serif);font-variant-numeric:tabular-nums}.tile span{color:var(--mut);font-size:12px}
 .wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}
-th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.05em;color:var(--mut);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
 tbody tr{transition:background .15s}tbody tr:hover{background:color-mix(in srgb,var(--acc2) 55%,transparent)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
@@ -58,14 +62,14 @@ h2{font:600 17px var(--serif);margin:0 0 10px}h3{font-size:12px;margin:14px 0 6p
 /* hero */
 .hero{position:relative;overflow:hidden;border-radius:20px;padding:30px 28px;margin-bottom:16px;color:#f7f1e3;background:radial-gradient(120% 140% at 85% -10%,#2f7a7c 0%,#1a4a4e 45%,#12312f 100%);box-shadow:var(--sh)}
 .hero .rays{position:absolute;right:-160px;top:-240px;width:640px;height:640px;opacity:.22;animation:spin 140s linear infinite;pointer-events:none}
-.hero .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#e7c87f}
+.hero .eyebrow{font-size:var(--fs-xs);letter-spacing:.2em;text-transform:uppercase;color:#e7c87f}
 .hero h1{font:600 clamp(28px,5vw,44px)/1.1 var(--serif);margin:6px 0 4px}
 .hero .verse{font:italic 15px var(--serif);opacity:.85}
 .hero .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 20px;font-size:13px;opacity:.92}
 .hero .meta span{display:inline-flex;align-items:center;gap:6px}.hero .meta .ic svg{width:15px;height:15px;color:#e7c87f}
 .cd{display:flex;gap:10px;flex-wrap:wrap}
 .cd div{min-width:72px;text-align:center;padding:10px 8px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(4px)}
-.cd b{display:block;font:600 28px/1 var(--serif);font-variant-numeric:tabular-nums}.cd span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.cd b{display:block;font:600 28px/1 var(--serif);font-variant-numeric:tabular-nums}.cd span{font-size:var(--fs-xs);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
 .cdmsg{font:600 20px var(--serif);color:#e7c87f}
 .rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
 .ringbox{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:14px;display:flex;align-items:center;gap:12px}
@@ -85,7 +89,7 @@ body.out .top,body.out main{display:none}
 #login{display:none;min-height:100vh;place-items:center;padding:20px;background:radial-gradient(120% 120% at 80% -10%,#2f7a7c 0%,#1a4a4e 45%,#12312f 100%)}
 body.out #login{display:grid}
 #login form{width:min(380px,100%);background:var(--card);border-radius:20px;padding:30px 26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);text-align:center}
-#login .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+#login .eyebrow{font-size:var(--fs-xs);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 #login h1{font:600 30px/1.15 var(--serif);margin:6px 0 2px}
 .roles{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--line);border-radius:11px;padding:4px;margin:20px 0 14px}
 .roles button{border:0;background:none;color:var(--mut);border-radius:8px;padding:8px;font-weight:600}
@@ -108,7 +112,7 @@ body.out #login{display:grid}
 .map{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
 .rc{border:1px solid var(--line);border-radius:9px;padding:4px 9px;font-size:12px;background:var(--acc2);color:var(--ink);display:inline-flex;gap:5px;align-items:center;transition:transform .12s}
 .rc:hover{transform:translateY(-2px)}.rc.p{background:color-mix(in srgb,var(--gold) 28%,var(--card))}.rc.f{background:color-mix(in srgb,var(--ok) 30%,var(--card))}.rc.x{background:repeating-linear-gradient(45deg,var(--line),var(--line) 4px,var(--card) 4px,var(--card) 8px);color:var(--mut)}
-.gb{font-size:10px;font-weight:700;border-radius:5px;padding:0 5px;color:#fff}.gb.M{background:var(--blue)}.gb.F{background:#c0507f}
+.gb{font-size:var(--fs-xs);font-weight:700;border-radius:5px;padding:0 5px;color:#fff}.gb.M{background:var(--blue)}.gb.F{background:#c0507f}
 .plan img{width:100%;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:#fff;display:block}
 .zoom{max-width:96vw;max-height:92vh;border-radius:10px;background:#fff}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:6px 0}
@@ -136,10 +140,10 @@ body.out #login{display:grid}
 @media(max-width:560px){
  body{font-size:14px}.top-in{padding-left:10px;padding-right:10px}
  #ttl{font-size:16px}.brand svg{width:21px;height:21px}
- .live{font-size:10px}.hero{padding:22px 17px;border-radius:15px}
+ .live{font-size:var(--fs-xs)}.hero{padding:22px 17px;border-radius:15px}
  .hero .rays{right:-250px;opacity:.13}.hero .meta{gap:8px 12px}
  .cd{gap:7px}.cd div{min-width:calc(25% - 6px);flex:1;padding:9px 4px}
- .cd b{font-size:23px}.cd span{font-size:9px}
+ .cd b{font-size:23px}.cd span{font-size:var(--fs-xs)}
  .tile{padding:11px}.tile b{font-size:21px}
  .ringbox{padding:11px}.ring{width:62px;height:62px}
  .bar .sp{display:none}.bar>.btn{flex:1 1 auto;justify-content:center}
@@ -213,7 +217,7 @@ details.status>summary{cursor:pointer;font-weight:600;padding:2px 0}details.stat
  .wrap td,.wrap tr:last-child td{border:0;padding:5px 0;text-align:left}.wrap td:empty{display:none}
  .wrap tr:not(:has(input,select,textarea)){display:grid;grid-template-columns:repeat(3,1fr);column-gap:8px}.wrap tr:not(:has(input,select,textarea)) td:first-child{grid-column:1/-1}
  .wrap tbody:empty{padding:6px;color:var(--mut)}.wrap tbody:empty:before{content:'Nothing added yet.'}
- .wrap td[data-label]:before{content:attr(data-label);display:block;font-size:11px;font-weight:600;color:var(--mut)}
+ .wrap td[data-label]:before{content:attr(data-label);display:block;font-size:var(--fs-xs);font-weight:600;color:var(--mut)}
  .wrap td input:not([type=checkbox]),.wrap td select,.wrap td textarea{width:100%;max-width:100%}
 }
 @media(min-width:701px) and (max-width:1100px){.wrap tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px}.wrap tr:not(:has(input,select,textarea)) td:first-child{grid-column:auto}}
@@ -242,6 +246,17 @@ details.status>summary{cursor:pointer;font-weight:600;padding:2px 0}details.stat
 .fn-track{display:flex;height:10px}
 .fn-tag{padding:2px 9px;border-radius:9px;white-space:nowrap;font-size:12px;border:1px solid currentColor}.fn-tag.ok{color:var(--ok)}.fn-tag.wait{color:var(--warn)}
 @media(max-width:600px){.fn-cat{grid-template-columns:1fr auto}.fn-track{grid-column:1/-1;grid-row:2}.fn-in{text-align:left}}
+
+/* ui pass: focus, touch targets, unified banners */
+a:focus-visible,button:focus-visible,summary:focus-visible,input[type=checkbox]:focus-visible,input[type=radio]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#login .eyebrow{color:var(--gold-ink)}
+.hero,.scene,.mini{background:var(--banner);color:var(--on-banner)}
+#login{background:var(--banner)}
+.scene{position:relative;overflow:hidden;border-radius:var(--radius);padding:16px 22px;box-shadow:var(--sh);border-bottom:3px solid var(--gold-on-banner)}
+.scene>div{min-width:0}.scene h2{font-size:clamp(20px,3vw,28px);line-height:1.2}.scene p{font-size:14px;opacity:.9}
+@media(max-width:480px){.scene{padding:14px;gap:10px}.scene svg{width:104px}.scene p{font-size:var(--fs-xs)}}
+@media(max-width:820px){.btn,.btn.sm,.chip,.ib{min-height:var(--tap)}.ib{min-width:var(--tap)}}
+@media print{.scene{display:none}}
 </style>
 </head>
 <body class="out">
@@ -297,7 +312,7 @@ function field(val,onsave,o={}){const e=h('input',{class:o.cls||'w',type:o.type|
 function sel(val,opts,onsave){const e=h('select',{},opts.map(o=>h('option',{value:o,selected:o===val},o)));e.addEventListener('change',()=>{onsave(e.value);e.blur()});return e}
 function area(val,onsave){const e=h('textarea',{},val||'');e.addEventListener('change',()=>onsave(e.value));return e}
 function table(head,rows){const w=h('div',{class:'wrap'},h('table',{},h('thead',{},h('tr',{},head.map(x=>h('th',{class:x[0]==='#'?'n':''},x.replace(/^#/,''))))),h('tbody',{},rows)));
- w.querySelectorAll('tbody tr').forEach(tr=>{let i=0;[...tr.children].forEach(td=>{const l=(head[i]||'').replace(/^#/,'');if(l&&td.colSpan<2&&td.textContent+td.innerHTML)td.dataset.label=l;i+=td.colSpan||1})});return w}
+ w.querySelectorAll('tbody tr').forEach(tr=>{let i=0;[...tr.children].forEach(td=>{const l=(head[i]||'').replace(/^#/,'');if(l&&td.colSpan<2&&td.textContent+td.innerHTML){td.dataset.label=l;td.querySelectorAll('input,select,textarea').forEach(e=>e.hasAttribute('aria-label')||e.setAttribute('aria-label',l))}i+=td.colSpan||1})});return w}
 const ST=['Pending','To Decide','Ready'],PR=['High','Medium','Low'];
 const maxOrder=a=>a.reduce((m,x)=>Math.max(m,x.order||0),0)+1;
 
@@ -336,6 +351,7 @@ Object.assign(ART,{
  rooms:['Rooms','A bed ready for every guest.',`<path d="M40 112V40M200 112V76" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="42" y="76" width="158" height="22" rx="5" fill="#7fc0bd"/><rect x="50" y="64" width="34" height="14" rx="7" fill="#fff"/><circle cx="68" cy="58" r="11" fill="#e8b48a"/><path class="a-breathe" d="M80 76q10-24 50-16t70 4v14H80z" fill="#e7c87f"/><g fill="#fff" font-weight="700"><text class="a-steam" x="92" y="46" font-size="15">z</text><text class="a-steam d2" x="106" y="34" font-size="19">z</text><text class="a-steam d3" x="122" y="22" font-size="23">z</text></g>${FL}`],
  plans:['Floor plans','Find your way around the hostel.',`<path d="M30 40l60-18 60 18 60-18v70l-60 18-60-18-60 18z" fill="#fff"/><path d="M90 22v70M150 40v70" stroke="#1f5f63" stroke-opacity=".35" stroke-width="3"/><path d="M46 84q30-30 60-12t62-14" stroke="#e7c87f" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round" fill="none"/><g class="a-pin"><path d="M168 66c-24-26-20-48 0-48s24 22 0 48z" fill="#d9634c"/><circle cx="168" cy="38" r="7" fill="#fff"/></g>`],
  letters:['Accommodation letters','Save a guest and the letter is ready to send.',`<path d="M60 52h120v60H60z" fill="#e7c87f"/><g class="a-rise"><rect x="72" y="14" width="96" height="86" rx="4" fill="#fff"/><path d="M84 30h50M84 42h72M84 54h72M84 66h52" stroke="#1f5f63" stroke-width="4" stroke-linecap="round"/></g><path d="M60 52l60 40 60-40v60H60z" fill="#f4dfae"/><path d="M60 112l48-30M180 112l-48-30" stroke="#a8781f" stroke-width="2"/>`]});
+ART.finance=['Finance','Gifts received, expenses paid and what is left.',`<rect x="48" y="34" width="132" height="74" rx="12" fill="#7fc0bd"/><path d="M48 52h132" stroke="#1f5f63" stroke-opacity=".35" stroke-width="4"/><rect x="132" y="60" width="60" height="30" rx="8" fill="#fff"/><circle cx="148" cy="75" r="6" fill="#c28a2c"/><g class="a-drop"><circle cx="96" cy="24" r="14" fill="#e7c87f" stroke="#a8781f" stroke-width="3"/></g><g class="a-drop d2"><circle cx="128" cy="18" r="11" fill="#e7c87f" stroke="#a8781f" stroke-width="3"/></g>`];
 function scene(k){const a=ART[k],d=h('div',{class:'scene'});d.innerHTML=`<svg viewBox="0 0 240 120" aria-hidden="true">${a[2]}</svg><div><h2>${a[0]}</h2><p>${a[1]}</p></div>`;return d}
 function form(title,fields,onsubmit,ok='Add'){const vals={};
  const f=h('form',{},fields.map(x=>{vals[x.k]=x.val??(x.opts?x.opts[0]:'');let i;
@@ -350,7 +366,30 @@ function form(title,fields,onsubmit,ok='Add'){const vals={};
 
 /* ---------- calculations ---------- */
 const rQty=r=>{const base=S.set.guests*num(r.rate)*(r.mult==='gd'?S.set.days:1);return{base,tot:Math.ceil(base*(1+S.set.buffer)-1e-9)}};
-function budgetCalc(){let sub={};for(const b of S.budget){let t=0;for(const l of b.lines)t+=b.id==='deduct'?num(l.fixed):num(l.rate)*S.set.guests;sub[b.id]=t}
+/* Budget pax comes from the Catering headcounts. A line naming a meal = the same pax as that meal in Catering (highest day, or one day if the label names it); any other line = the largest single headcount. Nothing entered = Dashboard guests. */
+const MEAL_KEYS=[[/breakfast/i,['bPax']],[/lunch|\btea(time)?\b/i,['lPax']],[/dinner|supper/i,['dPax']]];
+function peakPax(){return Math.max(0,...S.meals.flatMap(m=>[num(m.bPax),num(m.lPax),num(m.dPax)]))||num(S.set.guests)}
+/* Only the text before "(" is read, so menu items do not count. The day is matched by date ("Feb 5") or day label ("Day 2"). */
+function linePax(label){const t=String(label||'').split('(')[0],keys=MEAL_KEYS.filter(([re])=>re.test(t)).flatMap(x=>x[1]);
+ const has=w=>{w=String(w||'').split(',')[0].trim();return!!w&&new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(t)};
+ const day=S.meals.filter(m=>has(m.date)||has(m.day));
+ if(!keys.length)return peakPax();
+ const top=Math.max(0,...(day.length?day:S.meals).flatMap(m=>keys.map(k=>num(m[k]))));
+ return top||num(S.set.guests)}
+/* Food rows come from the Catering menus. Rates saved here win; otherwise they are taken from the older typed line for the same meal, which is then hidden so it is not counted twice. */
+const FOOD={inhouse:[['Breakfast','bMenu','bPax',/breakfast/i],['Lunch','lMenu','lPax',/lunch/i],['Dinner','dMenu','dPax',/dinner|supper/i]],
+ outside:[['Lunch','outL','lPax',/lunch/i],['Teatime','outT','lPax',/\btea(time)?\b|snack/i],['Dinner','outD','dPax',/dinner|supper/i]]};
+function foodRows(b){const slots=FOOD[b.id],used=new Set();if(!slots)return{rows:[],rest:b.lines};
+ const rows=S.meals.flatMap(m=>slots.map(([name,mk,pk,re])=>({key:m.id+'_'+mk,m,re,menu:String(m[mk]||'').trim(),name,pax:num(m[pk])||num(S.set.guests)}))).filter(r=>r.menu&&!/^\W*(n\/?a\b|no\b|nil\b|$)/i.test(r.menu));
+ const head=l=>String(l.label||'').split('(')[0],has=(t,w)=>{w=String(w||'').split(',')[0].trim();return!!w&&new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(t)};
+ const dated=t=>/\b(jan|feb|mar)\w* ?\d|\bday ?\d/i.test(t);
+ for(const r of rows){const day=b.lines.find(l=>!used.has(l)&&r.re.test(head(l))&&(has(head(l),r.m.date)||has(head(l),r.m.day)));
+  const pack=day?null:b.lines.find(l=>r.re.test(head(l))&&!dated(head(l)));let rate=0;
+  if(day){used.add(day);rate=num(day.rate)}
+  else if(pack){used.add(pack);const each=String(pack.label).match(/@ ?RM ?([\d.]+)/i),days=String(pack.label).match(/(\d+) ?days/i);rate=each?num(each[1]):num(pack.rate)/(days?num(days[1])||1:1)}
+  r.rate=b.rates&&b.rates[r.key]!=null?num(b.rates[r.key]):rate;r.label=`${String(r.m.date||r.m.day).split(',')[0]} ${r.name} (${r.menu.replace(/^\((.*)\)$/,'$1')})`}
+ return{rows,rest:b.lines.filter(l=>!used.has(l))}}
+function budgetCalc(){let sub={};for(const b of S.budget){const f=foodRows(b);let t=f.rows.reduce((a,r)=>a+r.rate*r.pax,0);for(const l of f.rest)t+=b.id==='deduct'?num(l.fixed):num(l.rate)*linePax(l.label);sub[b.id]=t}
  return{inh:sub.inhouse||0,out:sub.outside||0,ded:sub.deduct||0,net:(sub.inhouse||0)+(sub.outside||0)-(sub.deduct||0)}}
 
 /* ---------- visual helpers ---------- */
@@ -695,12 +734,13 @@ catering:{label:'Catering',bar(){return h('div',{class:'bar'},btn('Add day',()=>
  if(S.kitchen.length)out.push(h('div',{class:'card'},h('h2',{},'Kitchen & menu reference'),table(['Topic','Details'],S.kitchen.map(([a,b])=>h('tr',{},h('td',{},h('b',{},a)),h('td',{},b))))));
  return out}},
 
-budget:{label:'Budget',body(){if(!adminOnly())return[h('p',{class:'mut'},'Admin access is required to view the budget.')];const B=budgetCalc(),pax=S.set.guests,out=[h('p',{class:'mut small'},`Catering estimate for ${pax} pax. Edit the per-pax rate (RM); totals update for everyone.`)];
+budget:{label:'Budget',body(){if(!adminOnly())return[h('p',{class:'mut'},'Admin access is required to view the budget.')];const B=budgetCalc(),pax=peakPax(),out=[h('p',{class:'mut small'},`Food items and pax come from Catering (${S.set.guests} guests is used where no pax is entered). Change menus and pax there. Edit the per-pax rate (RM); totals update for everyone.`)];
  for(const b of S.budget){const ded=b.id==='deduct',sv=()=>save('budget/'+b.id,{lines:b.lines});
   out.push(h('div',{class:'card'},h('div',{class:'bar',style:'margin-bottom:6px'},h('h2',{style:'margin:0'},b.title),h('span',{class:'sp'}),
    btn('Add line',()=>form('Add line to '+b.title,[{k:'label',label:'Line item',req:1},{k:'v',label:ded?'Amount (RM)':'Rate per pax (RM)',type:'number',step:'any',val:0}],v=>{b.lines.push(ded?{label:v.label,rate:null,fixed:v.v}:{label:v.label,rate:v.v,fixed:null});sv()}),'sm','plus')),
-   table(ded?['Line item','#Amount (RM)','']:['Line item','#Rate / pax (RM)','#Pax','#Total (RM)',''],[...b.lines.map((l,i)=>{const x=del(()=>ask(`Delete “${l.label}”?`,()=>{b.lines.splice(i,1);sv()}));return h('tr',{},h('td',{},field(l.label,v=>{l.label=v;sv()})),
-   ded?[h('td',{class:'n'},field(l.fixed,v=>{l.fixed=v;sv()},{type:'number',cls:'num',step:'any'})),h('td',{},x)]:[h('td',{class:'n'},field(l.rate,v=>{l.rate=v;sv()},{type:'number',cls:'num',step:'any'})),h('td',{class:'n'},pax),h('td',{class:'n'},rm(num(l.rate)*pax)),h('td',{},x)])})
+   table(ded?['Line item','#Amount (RM)','']:['Line item','#Rate / pax (RM)','#Pax','#Total (RM)',''],[...foodRows(b).rows.map(r=>h('tr',{},h('td',{},r.label),h('td',{class:'n'},field(Math.round(r.rate*100)/100,v=>{b.rates={...b.rates,[r.key]:v};save('budget/'+b.id,{rates:b.rates})},{type:'number',cls:'num',step:'any'})),h('td',{class:'n'},r.pax),h('td',{class:'n'},rm(r.rate*r.pax)),h('td'))),
+   ...foodRows(b).rest.map(l=>{const x=del(()=>ask(`Delete “${l.label}”?`,()=>{b.lines.splice(b.lines.indexOf(l),1);sv()}));return h('tr',{},h('td',{},field(l.label,v=>{l.label=v;sv()})),
+   ded?[h('td',{class:'n'},field(l.fixed,v=>{l.fixed=v;sv()},{type:'number',cls:'num',step:'any'})),h('td',{},x)]:[h('td',{class:'n'},field(l.rate,v=>{l.rate=v;sv()},{type:'number',cls:'num',step:'any'})),h('td',{class:'n'},linePax(l.label)),h('td',{class:'n'},rm(num(l.rate)*linePax(l.label))),h('td',{},x)])})
    ,h('tr',{class:'tot'},h('td',{},'Subtotal'),ded?[h('td',{class:'n'},rm(B.ded)),h('td')]:[h('td'),h('td'),h('td',{class:'n'},rm(b.id==='inhouse'?B.inh:B.out)),h('td')])])))}
  out.push(h('div',{class:'tiles'},[['In-house',B.inh],['Outside',B.out],['Less supplied materials',-B.ded],['Net budget',B.net],['Net per pax',pax?B.net/pax:0]].map(([l,v])=>tile(v,l,true))));return out}},
 
@@ -818,7 +858,7 @@ function route(){const k=location.hash.slice(1);tab=TABS[k]&&(adminMode||USER_TA
 addEventListener('hashchange',route);
 
 /* ---------- Google Sheets backend (via Apps Script web app) ---------- */
-const API_URL="https://script.google.com/macros/s/AKfycbxzsskvJbnLGbUN8MgYdBXFSrh4xOwF25wP9I-14bkiGME_SG-TyjnRnVYtjZRCBC8PwA/exec"; // ends with /exec
+const API_URL="https://script.google.com/macros/s/AKfycbwNr4_GqCY498EVUkIyQRosuAoRCD_2KZ6fijQJaPr1pY0PnEk6adsN1O3kI33iS3-uqQ/exec"; // ends with /exec
 function makeDb(){
  let docs={},last='',pending=0;const subs=[];
  const fire=s=>{s.cb({docs:Object.entries(docs).filter(([p])=>p.startsWith(s.col+'/')&&p.split('/').length===2).map(([p,d])=>({id:p.split('/')[1],data:()=>d}))})};
